@@ -1,0 +1,34 @@
+BEGIN
+  SET MAX = 50
+  INPUT n
+  IF n < 1 OR n > MAX THEN STOP
+
+  FOR i = 1 TO n DO
+      INPUT nama, harga, qty
+      IF harga < 0 OR qty < 0 THEN STOP
+      subtotal = harga * qty
+      total = total + subtotal
+  ENDFOR
+
+  INPUT member
+  INPUT metodeBayar
+
+  diskon = 0
+  IF member == 1 THEN diskon = total * 5%
+  IF total >= 200000 THEN diskon = diskon + total * 10%
+
+  pajak = total * 11%
+  grandTotal = total + pajak - diskon
+
+  DISPLAY total, pajak, diskon, grandTotal
+
+  IF metodeBayar == CASH THEN
+      INPUT bayar
+      IF bayar < grandTotal THEN STOP
+      DISPLAY kembalian
+  ELSE
+      DISPLAY "Pembayaran non-cash"
+  ENDIF
+
+  DISPLAY "Terima kasih"
+END
